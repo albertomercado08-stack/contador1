@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Estratégico 2026 - Cs. Sociales y Jurídicas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display para autoridad y Lato para lectura -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f4f1ea; /* Papel pergamino */
+            background-image: radial-gradient(#d6d3cd 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #1a202c;
+        }
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Estilos de Pestañas */
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-active {
+            border-bottom-color: #b4975a; /* Dorado */
+            background-color: #fff;
+            color: #1e3a8a; /* Azul Institucional */
+            box-shadow: 0 -4px 6px -1px rgba(0,0,0,0.05);
+        }
+        .tab-inactive {
+            color: #64748b;
+            background-color: #e2e8f0;
+        }
+        .tab-inactive:hover {
+            background-color: #cbd5e1;
+            color: #334155;
+        }
+        
+        /* Componentes Legales */
+        .legal-box {
+            background: white;
+            border-left: 5px solid #1e3a8a;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+        }
+        .legal-box.gold-accent {
+            border-left-color: #b4975a;
+        }
+        .legal-box.gray-accent {
+            border-left-color: #475569;
+        }
+        .legal-box.stone-accent {
+            border-left-color: #57534e;
+        }
+        
+        /* Sellos */
+        .stamp {
+            border: 2px solid;
+            padding: 0.25rem 0.75rem;
+            transform: rotate(-2deg);
+            display: inline-block;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            opacity: 0.9;
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-enter {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* Tablas */
+        .legal-table th {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-2 md:p-8">
+
+    <!-- ENCABEZADO OFICIAL -->
+    <header class="max-w-7xl mx-auto mb-6 text-center border-b-4 border-double border-gray-400 pb-6 relative bg-white shadow-sm p-8 rounded-lg">
+        <div class="absolute top-6 left-8 hidden lg:block opacity-80">
+            <i data-lucide="scale" class="w-16 h-16 text-blue-900"></i>
+        </div>
+        <div class="absolute top-6 right-8 hidden lg:block opacity-80">
+            <i data-lucide="brain-circuit" class="w-16 h-16 text-blue-900"></i>
+        </div>
+        
+        <div class="inline-block border-b-2 border-yellow-600 mb-2 pb-1">
+            <span class="text-xs font-bold text-yellow-700 tracking-[0.3em] uppercase">Gestión Académica 2026</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-bold text-blue-900 mb-2 leading-tight">Facultad de Ciencias Sociales y Jurídicas</h1>
+        <p class="text-gray-600 italic text-lg">Derecho • Psicología • Cs. de la Comunicación Social</p>
+    </header>
+
+    <!-- NAVEGACIÓN (Expedientes) -->
+    <nav class="max-w-7xl mx-auto mb-6 flex flex-wrap gap-1 justify-center" role="tablist">
+        <button onclick="switchTab('unidades')" id="tab-unidades" class="tab-btn tab-active px-6 py-4 font-bold text-lg flex items-center gap-2 rounded-t-lg w-full md:w-auto justify-center">
+            <i data-lucide="building-2" class="w-5 h-5"></i> Unidades Estratégicas
+        </button>
+        <button onclick="switchTab('investigacion')" id="tab-investigacion" class="tab-btn tab-inactive px-6 py-4 font-bold text-lg flex items-center gap-2 rounded-t-lg w-full md:w-auto justify-center">
+            <i data-lucide="scroll" class="w-5 h-5"></i> Sociedades Científicas
+        </button>
+        <button onclick="switchTab('formacion')" id="tab-formacion" class="tab-btn tab-inactive px-6 py-4 font-bold text-lg flex items-center gap-2 rounded-t-lg w-full md:w-auto justify-center">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i> Formación y Extensión
+        </button>
+        <button onclick="switchTab('logistica')" id="tab-logistica" class="tab-btn tab-inactive px-6 py-4 font-bold text-lg flex items-center gap-2 rounded-t-lg w-full md:w-auto justify-center">
+            <i data-lucide="archive" class="w-5 h-5"></i> Logística
+        </button>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="max-w-7xl mx-auto bg-white/80 backdrop-blur-sm border border-gray-300 shadow-xl rounded-b-lg p-6 md:p-8 min-h-[600px] relative">
+
+        <!-- PESTAÑA 1: UNIDADES ESTRATÉGICAS -->
+        <div id="content-unidades" class="animate-enter block">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-300 pb-2">
+                <h2 class="text-2xl font-bold text-blue-900 serif-font flex items-center gap-2">
+                    <i data-lucide="landmark" class="w-6 h-6"></i> I. Unidades Académicas y Servicios
+                </h2>
+                <span class="stamp text-blue-800 border-blue-800">Servicio Social</span>
+            </div>
+
+            <!-- Acordeón / Tarjetas de Unidades -->
+            <div class="space-y-8">
+                
+                <!-- 1. Consultorio Jurídico Popular -->
+                <article class="legal-box rounded-r-lg overflow-hidden">
+                    <div class="bg-blue-50 p-4 border-b border-blue-100 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-blue-900 serif-font">1. Consultorio Jurídico Popular (CJP)</h3>
+                        <i data-lucide="gavel" class="text-blue-300 w-6 h-6"></i>
+                    </div>
+                    <div class="p-6 grid md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-justify mb-4 text-gray-700"><strong>Objetivo:</strong> Instalar un espacio académico y social de atención legal a bajo costo o gratuita para población de escasos recursos, con práctica supervisada.</p>
+                            <ul class="text-sm space-y-2 text-gray-600 list-disc pl-4">
+                                <li><strong>Público:</strong> Personas de escasos recursos, juntas vecinales.</li>
+                                <li><strong>Servicios:</strong> Familiar, civil, laboral, administrativo, conciliación.</li>
+                                <li><strong>Recursos Base:</strong> Responsable académico, coordinador operativo, tutores.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded p-4 text-sm">
+                            <h4 class="font-bold text-gray-800 border-b mb-2 pb-1">Cronograma Operativo 2026</h4>
+                            <div class="space-y-3">
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-blue-600 font-bold whitespace-nowrap">Ene-Feb</span>
+                                    <p>Reglamento interno y protocolos. <span class="text-xs text-gray-400 block">(Decanato/Dirección)</span></p>
+                                </div>
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-blue-600 font-bold whitespace-nowrap">Feb</span>
+                                    <p>Selección de tutores y turnos estudiantiles.</p>
+                                </div>
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-blue-600 font-bold whitespace-nowrap">Mar-Abr</span>
+                                    <p>Convenios (SLIM, Defensorías, Juntas).</p>
+                                </div>
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-blue-600 font-bold whitespace-nowrap">Jun-Jul</span>
+                                    <p class="font-bold text-green-700">Puesta en marcha piloto (2 días/sem).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Gabinete Psicológico -->
+                <article class="legal-box gold-accent rounded-r-lg overflow-hidden">
+                    <div class="bg-yellow-50 p-4 border-b border-yellow-100 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-yellow-900 serif-font">2. Gabinete Psicológico</h3>
+                        <i data-lucide="brain" class="text-yellow-600 w-6 h-6"></i>
+                    </div>
+                    <div class="p-6 grid md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-justify mb-4 text-gray-700"><strong>Objetivo:</strong> Implementar servicios psicológicos para comunidad UPDS y externa, con práctica supervisada e investigación aplicada.</p>
+                            <ul class="text-sm space-y-2 text-gray-600 list-disc pl-4">
+                                <li><strong>Servicios:</strong> Psicoterapia, orientación vocacional, diagnósticos, talleres.</li>
+                                <li><strong>Requisito Clave:</strong> Ambiente privado, consentimiento informado, supervisores.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded p-4 text-sm">
+                            <h4 class="font-bold text-gray-800 border-b mb-2 pb-1">Fases de Implementación</h4>
+                            <div class="space-y-3">
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-yellow-700 font-bold whitespace-nowrap">Feb</span>
+                                    <p>Diseño del modelo de atención y ética.</p>
+                                </div>
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-yellow-700 font-bold whitespace-nowrap">Mar</span>
+                                    <p>Acondicionamiento físico del consultorio.</p>
+                                </div>
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-yellow-700 font-bold whitespace-nowrap">Jun</span>
+                                    <p class="font-bold text-green-700">Inicio de atención piloto.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Escuela de Práctica Jurídica -->
+                <article class="legal-box gray-accent rounded-r-lg overflow-hidden">
+                    <div class="bg-slate-100 p-4 border-b border-slate-200 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-slate-800 serif-font">3. Escuela de Práctica Jurídica</h3>
+                        <i data-lucide="book-open" class="text-slate-500 w-6 h-6"></i>
+                    </div>
+                    <div class="p-6 grid md:grid-cols-2 gap-6">
+                        <!-- Columna Izquierda: Estrategia -->
+                        <div>
+                            <p class="text-justify mb-4 text-gray-700">
+                                <strong>Objetivo Estratégico:</strong> Ordenar y sostener la práctica preprofesional de Derecho con un sistema común de competencias, rúbricas, supervisión, ética, y productos verificables por semestre.
+                            </p>
+                            <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                                <h4 class="font-bold text-sm text-slate-700 mb-2">Alcances del Modelo:</h4>
+                                <ul class="text-sm space-y-2 text-gray-600 list-disc pl-4">
+                                    <li>Clínica jurídica y Litigación.</li>
+                                    <li>Simulación y Redacción Forense.</li>
+                                    <li>Ética Profesional y Audiencias.</li>
+                                    <li>Prácticas institucionales supervisadas.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Cronograma Detallado -->
+                        <div class="bg-white border border-slate-300 rounded p-4 text-sm relative">
+                            <div class="absolute -top-3 left-4 bg-slate-800 text-white text-xs px-2 py-1 rounded uppercase font-bold tracking-wider">Plan de Acción 2026</div>
+                            
+                            <div class="space-y-4 mt-2">
+                                <div class="flex gap-3 items-start border-l-2 border-slate-400 pl-3">
+                                    <div class="flex flex-col">
+                                        <span class="font-mono text-slate-700 font-bold text-xs whitespace-nowrap">FEB - MAR</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">Malla de Prácticas y Rúbricas</p>
+                                        <p class="text-xs text-gray-500">Definición de criterios de evaluación por niveles.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-3 items-start border-l-2 border-slate-400 pl-3">
+                                    <div class="flex flex-col">
+                                        <span class="font-mono text-slate-700 font-bold text-xs whitespace-nowrap">MAR - DIC</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">Ejecución Plan Semestral</p>
+                                        <p class="text-xs text-gray-500">Desarrollo de casos simulados y reales (vía CJP).</p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 pt-2 border-t border-dashed border-gray-300 text-xs text-center text-gray-500">
+                                    Producto Esperado: <span class="font-bold text-gray-700">Documento de Escuela, Plan Semestral y Reporte Final.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Biblioteca Jurídica de Expedientes (MOVIDO AQUÍ) -->
+                <article class="legal-box stone-accent rounded-r-lg overflow-hidden">
+                    <div class="bg-stone-100 p-4 border-b border-stone-200 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-stone-800 serif-font">4. Biblioteca Jurídica de Expedientes</h3>
+                        <i data-lucide="library" class="text-stone-500 w-6 h-6"></i>
+                    </div>
+                    <div class="p-6 grid md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-justify mb-4 text-gray-700"><strong>Objetivo:</strong> Armar un repositorio físico y digital de expedientes (anonimizados) y piezas procesales modelo para aprendizaje práctico.</p>
+                            <div class="bg-stone-50 p-3 rounded border border-stone-200">
+                                <h4 class="font-bold text-sm text-stone-700 mb-2">Utilidad Estratégica:</h4>
+                                <ul class="text-sm space-y-2 text-gray-600 list-disc pl-4">
+                                    <li>Aprendizaje práctico de redacción forense.</li>
+                                    <li>Fuente para investigación y análisis de casos.</li>
+                                    <li>Entrenamiento en manejo de expediente real.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-stone-300 rounded p-4 text-sm relative">
+                             <h4 class="font-bold text-gray-800 border-b mb-2 pb-1">Cronograma de Implementación</h4>
+                            <div class="space-y-3">
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-stone-600 font-bold whitespace-nowrap">Ene-Mar</span>
+                                    <p>Protocolo de selección, anonimización y clasificación.</p>
+                                </div>
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-stone-600 font-bold whitespace-nowrap">Abr-Sep</span>
+                                    <p>Carga inicial de catálogo (Mínimo 100 piezas).</p>
+                                </div>
+                                <div class="flex gap-2 items-start">
+                                    <span class="font-mono text-stone-600 font-bold whitespace-nowrap">Jul-Dic</span>
+                                    <p class="font-bold text-green-700">Uso activo en aula (Talleres por materias).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- PESTAÑA 2: SOCIEDADES CIENTÍFICAS -->
+        <div id="content-investigacion" class="animate-enter hidden">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-300 pb-2">
+                <h2 class="text-2xl font-bold text-blue-900 serif-font flex items-center gap-2">
+                    <i data-lucide="microscope" class="w-6 h-6"></i> II. Sociedades Científicas y Transversalidad
+                </h2>
+                <span class="stamp text-purple-800 border-purple-800">Investigación</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Derecho -->
+                <div class="bg-white p-6 rounded shadow border-t-4 border-blue-800">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-blue-100 p-2 rounded-full"><i data-lucide="scale" class="text-blue-800 w-6 h-6"></i></div>
+                        <h3 class="font-bold text-lg serif-font">S.C. de Derecho</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4 h-20 overflow-y-auto">Investigación jurídica formativa y aplicada, vinculando teoría y práctica.</p>
+                    <div class="bg-blue-50 p-3 rounded text-xs text-blue-900">
+                        <strong>Ejes Transversales:</strong>
+                        <ul class="list-disc pl-3 mt-1 space-y-1">
+                            <li>Análisis de casos del CJP.</li>
+                            <li>Boletines jurídicos.</li>
+                            <li>Semillero para tesis.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Psicología -->
+                <div class="bg-white p-6 rounded shadow border-t-4 border-yellow-600">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-yellow-100 p-2 rounded-full"><i data-lucide="activity" class="text-yellow-800 w-6 h-6"></i></div>
+                        <h3 class="font-bold text-lg serif-font">S.C. de Psicología</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4 h-20 overflow-y-auto">Comprensión e intervención en problemáticas psicosociales y bienestar colectivo.</p>
+                    <div class="bg-yellow-50 p-3 rounded text-xs text-yellow-900">
+                        <strong>Ejes Transversales:</strong>
+                        <ul class="list-disc pl-3 mt-1 space-y-1">
+                            <li>Investigación aplicada (Gabinete).</li>
+                            <li>Sistematización de experiencias.</li>
+                            <li>Interdisciplinariedad (Forense).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Comunicación -->
+                <div class="bg-white p-6 rounded shadow border-t-4 border-orange-600">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-orange-100 p-2 rounded-full"><i data-lucide="mic-2" class="text-orange-800 w-6 h-6"></i></div>
+                        <h3 class="font-bold text-lg serif-font">S.C. Comunicación</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4 h-20 overflow-y-auto">Análisis crítico de discursos, medios y producción audiovisual.</p>
+                    <div class="bg-orange-50 p-3 rounded text-xs text-orange-900">
+                        <strong>Ejes Transversales:</strong>
+                        <ul class="list-disc pl-3 mt-1 space-y-1">
+                            <li>Investigación-Producción (Podcasts).</li>
+                            <li>Divulgación científica.</li>
+                            <li>Lab. de narrativas sociales.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Biblioteca eliminada de aquí -->
+        </div>
+
+        <!-- PESTAÑA 3: FORMACIÓN Y EXTENSIÓN -->
+        <div id="content-formacion" class="animate-enter hidden">
+            
+            <!-- Cursos de Formación Continua -->
+            <div class="mb-10">
+                <div class="flex items-center gap-2 mb-4">
+                    <h3 class="text-xl font-bold text-blue-900 serif-font">III. Cursos de Formación Continua</h3>
+                    <div class="h-px bg-gray-300 flex-grow"></div>
+                </div>
+                
+                <div class="overflow-x-auto rounded border border-gray-200">
+                    <table class="w-full text-left text-sm legal-table">
+                        <thead class="bg-blue-50 text-blue-900">
+                            <tr>
+                                <th class="p-3">Curso</th>
+                                <th class="p-3">Responsable</th>
+                                <th class="p-3">Ventana 2026</th>
+                                <th class="p-3">Recursos Clave</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr><td class="p-3 font-bold">Litigación Oral Penal</td><td class="p-3">Dir. Derecho</td><td class="p-3 font-mono text-xs">Mar-Abr / Ago</td><td class="p-3 text-gray-500">Sala de audiencia</td></tr>
+                            <tr><td class="p-3 font-bold">Regularización derecho prop. urbano</td><td class="p-3">Dir. Derecho</td><td class="p-3 font-mono text-xs">May-Jun</td><td class="p-3 text-gray-500">Casos tipo</td></tr>
+                            <tr><td class="p-3 font-bold">Trámites SERECI</td><td class="p-3">Invitado SERECI</td><td class="p-3 font-mono text-xs">Abr / Sep</td><td class="p-3 text-gray-500">Convenio</td></tr>
+                            <tr><td class="p-3 font-bold">Personalidades Jurídicas</td><td class="p-3">Extensión</td><td class="p-3 font-mono text-xs">Jun-Jul</td><td class="p-3 text-gray-500">Modelos/Checklist</td></tr>
+                            <tr><td class="p-3 font-bold">Contratos Civiles</td><td class="p-3">Derecho</td><td class="p-3 font-mono text-xs">Feb-Mar / Oct</td><td class="p-3 text-gray-500">Plantillas</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Cronograma Global (Timeline) -->
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <h3 class="text-xl font-bold text-blue-900 serif-font">Cronograma Global de Actividades</h3>
+                    <div class="h-px bg-gray-300 flex-grow"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Item Timeline -->
+                    <div class="flex group">
+                        <div class="w-24 flex-shrink-0 text-right pr-4 pt-1 font-mono text-xs font-bold text-gray-400 group-hover:text-blue-600">MAR - NOV</div>
+                        <div class="border-l-2 border-gray-200 pl-4 pb-6 group-hover:border-blue-500 transition-colors relative">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-200 group-hover:bg-blue-500 border-2 border-white transition-colors"></div>
+                            <h4 class="font-bold text-gray-800">Liga de Debates</h4>
+                            <p class="text-xs text-gray-500">Com. Social y Derecho • 1 Liga Anual</p>
+                        </div>
+                    </div>
+                     <!-- Item Timeline -->
+                     <div class="flex group">
+                        <div class="w-24 flex-shrink-0 text-right pr-4 pt-1 font-mono text-xs font-bold text-gray-400 group-hover:text-orange-600">ABR - DIC</div>
+                        <div class="border-l-2 border-gray-200 pl-4 pb-6 group-hover:border-orange-500 transition-colors relative">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-200 group-hover:bg-orange-500 border-2 border-white transition-colors"></div>
+                            <h4 class="font-bold text-gray-800">Podcast "Derecho en Zapatillas" & Observatorio</h4>
+                            <p class="text-xs text-gray-500">20 Episodios • 4 Boletines temáticos</p>
+                        </div>
+                    </div>
+                    <!-- Item Timeline -->
+                    <div class="flex group">
+                        <div class="w-24 flex-shrink-0 text-right pr-4 pt-1 font-mono text-xs font-bold text-gray-400 group-hover:text-red-600">MAY - JUN</div>
+                        <div class="border-l-2 border-gray-200 pl-4 pb-6 group-hover:border-red-500 transition-colors relative">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-200 group-hover:bg-red-500 border-2 border-white transition-colors"></div>
+                            <h4 class="font-bold text-gray-800">MOOT UPDS (Derecho Penal)</h4>
+                            <p class="text-xs text-gray-500">Torneo Interno • Sala de Audiencias</p>
+                        </div>
+                    </div>
+                    <!-- Item Timeline -->
+                    <div class="flex group">
+                        <div class="w-24 flex-shrink-0 text-right pr-4 pt-1 font-mono text-xs font-bold text-gray-400 group-hover:text-yellow-600">MAY - NOV</div>
+                        <div class="border-l-2 border-gray-200 pl-4 pb-6 group-hover:border-yellow-500 transition-colors relative">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-200 group-hover:bg-yellow-500 border-2 border-white transition-colors"></div>
+                            <h4 class="font-bold text-gray-800">Campaña "Puntos de Escucha Activa"</h4>
+                            <p class="text-xs text-gray-500">Psicología • 6 Jornadas</p>
+                        </div>
+                    </div>
+                    <!-- Item Timeline -->
+                    <div class="flex group">
+                        <div class="w-24 flex-shrink-0 text-right pr-4 pt-1 font-mono text-xs font-bold text-gray-400 group-hover:text-purple-600">OCT - NOV</div>
+                        <div class="border-l-2 border-gray-200 pl-4 group-hover:border-purple-500 transition-colors relative">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-200 group-hover:bg-purple-500 border-2 border-white transition-colors"></div>
+                            <h4 class="font-bold text-gray-800">Festival "Historias de mi Ciudad"</h4>
+                            <p class="text-xs text-gray-500">Comunicación • Concurso foto/cortos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 4: LOGÍSTICA (EQUIPAMIENTO) -->
+        <div id="content-logistica" class="animate-enter hidden">
+            <div class="flex justify-between items-start border-b border-gray-300 pb-4 mb-6">
+                <div>
+                    <h3 class="text-3xl font-bold text-blue-900 serif-font mb-2">IV. Equipamiento Prioritario</h3>
+                    <p class="text-gray-600">Requerimientos inmediatos para operatividad académica.</p>
+                </div>
+                <div class="stamp border-red-700 text-red-700">Urgente</div>
+            </div>
+
+            <div class="overflow-hidden rounded-lg border border-gray-300 shadow-md">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 border-b border-gray-300 uppercase text-xs font-bold text-gray-700">
+                        <tr>
+                            <th class="px-6 py-4">Ítem</th>
+                            <th class="px-6 py-4">Destino (Jurisdicción)</th>
+                            <th class="px-6 py-4">Justificación (Motivación)</th>
+                            <th class="px-6 py-4 text-right">Plazo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 bg-white">
+                        <tr class="hover:bg-yellow-50">
+                            <td class="px-6 py-4 font-bold text-gray-800">Televisor (Pantalla)</td>
+                            <td class="px-6 py-4 text-gray-600">Escuela Práctica / MOOT</td>
+                            <td class="px-6 py-4 text-gray-600 italic">"Proyección de pruebas, audiencias y grabaciones"</td>
+                            <td class="px-6 py-4 text-right font-mono text-red-600">Ene-Mar</td>
+                        </tr>
+                        <tr class="hover:bg-yellow-50">
+                            <td class="px-6 py-4 font-bold text-gray-800">Micrófonos y Kit Básico</td>
+                            <td class="px-6 py-4 text-gray-600">Podcast / Comunicación</td>
+                            <td class="px-6 py-4 text-gray-600 italic">"Producción continua de contenido"</td>
+                            <td class="px-6 py-4 text-right font-mono text-red-600">Feb-Abr</td>
+                        </tr>
+                        <tr class="hover:bg-yellow-50 bg-blue-50/50">
+                            <td class="px-6 py-4 font-bold text-blue-900">Cambio de Aula</td>
+                            <td class="px-6 py-4 text-gray-600">Sala de Audiencias</td>
+                            <td class="px-6 py-4 text-gray-600 italic">"Espacio estable y control de agenda"</td>
+                            <td class="px-6 py-4 text-right font-mono text-red-600 font-bold">Ene-Jun</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-8 p-4 bg-stone-100 border-l-4 border-stone-500 text-sm text-stone-700 italic">
+                Nota: La ejecución de este equipamiento es condición necesaria para el funcionamiento de la Escuela de Práctica Jurídica y la producción del Podcast Institucional.
+            </div>
+        </div>
+
+    </main>
+    
+    <!-- PIE DE PÁGINA OFICIAL -->
+    <footer class="text-center mt-10 text-gray-500 text-xs pb-8">
+        <div class="flex justify-center gap-6 mb-4 opacity-50">
+            <i data-lucide="feather" class="w-5 h-5"></i>
+            <div class="h-px w-20 bg-gray-400 self-center"></div>
+            <i data-lucide="stamp" class="w-5 h-5"></i>
+        </div>
+        <p class="uppercase tracking-widest font-bold">Facultad de Ciencias Sociales y Jurídicas</p>
+        <p>Plan Operativo Anual • Gestión 2026</p>
+    </footer>
+
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Lógica de Pestañas
+        function switchTab(tabId) {
+            // Ocultar contenidos
+            document.querySelectorAll('.animate-enter').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Mostrar seleccionado
+            const content = document.getElementById(`content-${tabId}`);
+            content.classList.remove('hidden');
+            content.classList.add('block');
+            
+            // Reiniciar animación
+            content.classList.remove('animate-enter');
+            void content.offsetWidth; // Trigger reflow
+            content.classList.add('animate-enter');
+
+            // Actualizar botones
+            document.querySelectorAll('[role="tablist"] button').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+            });
+
+            // Activar botón actual
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('tab-inactive');
+            activeBtn.classList.add('tab-active');
+        }
+    </script>
+</body>
+</html>
